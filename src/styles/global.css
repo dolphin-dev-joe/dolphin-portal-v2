@@ -211,6 +211,17 @@
     box-shadow: var(--glass-glow), var(--glass-shadow);
 }
 
+/* Confirm dialogs stay fully opaque: the translucent --overlay token made the
+   page behind show through the text. Same colors as the base --overlay tokens. */
+.alert-dialog__dialog {
+    background-color: oklch(100% 0.006 252.66);
+}
+
+.dark .alert-dialog__dialog,
+[data-theme="dark"] .alert-dialog__dialog {
+    background-color: oklch(21.03% 0.04 252.66);
+}
+
 /* Lighter frost on form fields so text stays crisp & legible. */
 .input,
 .input-group,
