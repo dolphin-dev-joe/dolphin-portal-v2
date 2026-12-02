@@ -94,6 +94,11 @@ const CRUD: CrudPages[] = [
     path: "/approvals",
     list: page(() => import("@pages/approvals/list")),
   },
+  // Database + storage monitoring (admin roles), global like approvals.
+  {
+    path: "/monitoring",
+    list: page(() => import("@pages/monitoring")),
+  },
 
   // ── POS Management ────────────────────────────────────────────────────────
   {

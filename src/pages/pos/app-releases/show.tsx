@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOne, useParsed, useUpdate } from "@refinedev/core";
+import { useDelete, useNavigation, useOne, useParsed, useUpdate } from "@refinedev/core";
 import {
   Button,
   Card,
@@ -13,6 +13,7 @@ import {
   Typography,
 } from "@heroui/react";
 import { Icon } from "@iconify/react";
+import { AlertDialog } from "@components/alert-dialog";
 import { IAppRelease } from "@features/pos/app-releases/interfaces";
 import { ReleaseStatusChips } from "@features/pos/app-releases/ReleaseStatusChips";
 import { formatMegabytes, shareableDownloadUrl } from "@features/pos/app-releases/format";
@@ -24,6 +25,8 @@ export default function PosAppReleaseShowPage() {
   const { id } = useParsed();
   const { result: release, query } = useOne<IAppRelease>({ resource: "pos-app-releases", id });
   const { mutate: update, mutation } = useUpdate<IAppRelease>();
+  const { mutate: remove, mutation: removal } = useDelete<IAppRelease>();
+  const { list } = useNavigation();
   const [changelog, setChangelog] = useState<string | null>(null);
   const copy = useCopyToClipboard();
 
@@ -37,6 +40,19 @@ export default function PosAppReleaseShowPage() {
         successNotification: () => ({ message, type: "success" }),
       },
       { onSuccess: () => setChangelog(null) },
+    );
+  };
+
+  // Deletes only this release and its APK file; other builds are untouched.
+  const deleteRelease = () => {
+    if (!id) return;
+    remove(
+      {
+        resource: "pos-app-releases",
+        id,
+        successNotification: () => ({ message: "APK dihapus", type: "success" }),
+      },
+      { onSuccess: () => list("pos-app-releases") },
     );
   };
 
@@ -60,7 +76,7 @@ export default function PosAppReleaseShowPage() {
     );
   }
 
-  const isSaving = mutation.isPending;
+  const isSaving = mutation.isPending || removal.isPending;
   const downloadUrl = shareableDownloadUrl(release);
   const draft = changelog ?? release.changelog;
 
@@ -78,7 +94,24 @@ export default function PosAppReleaseShowPage() {
             {formatDateTimeShort(release.createdAt)} · {release.uploadedBy || "-"}
           </Typography>
         </div>
-        <ReleaseStatusChips release={release} size="md" />
+        <div className="flex items-center gap-3">
+          <ReleaseStatusChips release={release} size="md" />
+          <AlertDialog
+            triggerLabel="Hapus APK"
+            triggerContent={
+              <>
+                <Icon icon="mdi:trash-can-outline" width={16} />
+                Hapus APK
+              </>
+            }
+            title={`Hapus APK ${release.versionName} (${release.versionCode})?`}
+            description="Rilis ini dan file APK-nya dihapus permanen. Rilis lain tidak tersentuh. Tablet yang sudah memasang versi ini tetap memakainya."
+            confirmLabel="Hapus"
+            cancelLabel="Batal"
+            isDisabled={isSaving}
+            onConfirm={deleteRelease}
+          />
+        </div>
       </div>
 
       <Card>

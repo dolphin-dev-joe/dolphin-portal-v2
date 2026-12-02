@@ -18,6 +18,16 @@ export const resources = [
       icon: "mdi:shield-check-outline",
     },
   },
+  {
+    // Health and usage of the three databases and Supabase Storage. Global
+    // (no parent) and only listed for admin roles, like approvals.
+    name: "monitoring",
+    list: "/monitoring",
+    meta: {
+      label: "Monitoring",
+      icon: "mdi:monitor-dashboard",
+    },
+  },
 
   // ── Parent: Landing Page Content (no list route — group only) ──────────────
   {
