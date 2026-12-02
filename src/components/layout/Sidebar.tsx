@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useCan, useGetIdentity, useLogout, useMenu } from "@refinedev/core";
 import type { AuthUser } from "@lib/authStorage";
 import { APPROVALS_RESOURCE, APPROVER_ROLES } from "@features/portal/approvals/interfaces";
+import { MONITORING_RESOURCE, MONITORING_ROLES } from "@features/global/monitoring/interfaces";
 
 /** Top-level resources shown above the active app's menu, in every app. */
-const GLOBAL_RESOURCES = ["dashboard", APPROVALS_RESOURCE];
+const GLOBAL_RESOURCES = ["dashboard", APPROVALS_RESOURCE, MONITORING_RESOURCE];
 import {
   Button,
   cn,
@@ -370,15 +371,19 @@ export function Sidebar() {
 
   const { data: identity } = useGetIdentity<AuthUser>();
   const canApprove = APPROVER_ROLES.includes(identity?.role ?? "");
+  const canMonitor = MONITORING_ROLES.includes(identity?.role ?? "");
 
   // Global leaves (no parent): visible in every app, and opening them never
-  // switches the active app. Approvals only for roles that can approve.
+  // switches the active app. Approvals and monitoring only for admin roles.
   const globalItems = useMemo(
     () =>
-      GLOBAL_RESOURCES.filter((name) => name !== APPROVALS_RESOURCE || canApprove)
+      GLOBAL_RESOURCES.filter(
+        (name) =>
+          (name !== APPROVALS_RESOURCE || canApprove) && (name !== MONITORING_RESOURCE || canMonitor),
+      )
         .map((name) => menuItems.find((item) => item.name === name))
         .filter((item) => item !== undefined),
-    [menuItems, canApprove],
+    [menuItems, canApprove, canMonitor],
   );
 
   // The active app's own menu = the children of its root resource group.
