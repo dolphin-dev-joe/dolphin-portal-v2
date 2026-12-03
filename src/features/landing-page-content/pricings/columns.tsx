@@ -1,3 +1,5 @@
+import { Chip } from "@heroui/react";
+import { Icon } from "@iconify/react";
 import { ColumnTable } from "@components/table/types";
 import { BooleanChip } from "@components/boolean-chip";
 import { formatDateTimeShort } from "@utils/date";
@@ -21,7 +23,18 @@ export const columnsPricingItems: ColumnTable<IPricing>[] = [
   {
     key: "price",
     title: "Price",
-    render: (item) => `Rp ${Number(item.price).toLocaleString("id-ID")}`,
+    render: (item) => (
+      <span className="inline-flex items-center gap-2 whitespace-nowrap">
+        Rp {Number(item.price).toLocaleString("id-ID")}
+        {item.posServiceId && (
+          <Chip size="sm" variant="soft" color="accent">
+            <Icon icon="mdi:link-variant" width={12} />
+            <Chip.Label>POS</Chip.Label>
+          </Chip>
+        )}
+      </span>
+    ),
+    tooltip: "Label POS = harga mengikuti layanan POS, diubah di POS Management → Katalog → Layanan.",
   },
   {
     key: "unit",
