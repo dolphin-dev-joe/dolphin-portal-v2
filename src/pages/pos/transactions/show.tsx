@@ -23,6 +23,8 @@ import { InfoField } from "@features/pos/transactions/InfoField";
 import { PaymentProof } from "@features/pos/transactions/PaymentProof";
 import { CourierInfo } from "@features/pos/transactions/CourierInfo";
 import { courierChargesOf } from "@features/pos/transactions/interfaces";
+import { notaUrl } from "@features/pos/transactions/nota";
+import { useCopyToClipboard } from "@hooks/useCopyToClipboard";
 import {
   STATUS_CONFIG,
   WORKFLOW,
@@ -38,6 +40,7 @@ import LoadingScreen from "@components/loading/LoadingScreen";
 export default function PosTransactionShowPage() {
   const { id } = useParsed();
   const invalidate = useInvalidate();
+  const copy = useCopyToClipboard();
 
   const { result: tx, query } = useOne<IPosTransaction>({
     resource: "pos-transactions",
@@ -153,7 +156,28 @@ export default function PosTransactionShowPage() {
             {formatDateTimeShort(tx.createdAt)}
           </Typography>
         </div>
-        <StatusChip status={tx.status} size="lg" />
+        <div className="flex flex-col items-end gap-2">
+          <StatusChip status={tx.status} size="lg" />
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onPress={() => window.open(notaUrl(tx), "_blank", "noopener")}
+            >
+              <Icon icon="mdi:receipt-text-outline" width={16} />
+              Lihat Nota
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              isIconOnly
+              aria-label="Salin link nota"
+              onPress={() => copy(notaUrl(tx), "Link nota disalin")}
+            >
+              <Icon icon="mdi:content-copy" width={16} />
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Status Workflow */}
