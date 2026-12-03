@@ -27,10 +27,11 @@ export function usePosTransactionsLive(enabled = true) {
     EVENT,
     () => {
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(
-        () => invalidate({ resource: "pos-transactions", invalidates: ["list", "many", "detail"] }),
-        DEBOUNCE_MS,
-      );
+      timer.current = window.setTimeout(() => {
+        invalidate({ resource: "pos-transactions", invalidates: ["list", "many", "detail"] });
+        // Customer stats (orders, laundry in store, unpaid) come from transactions.
+        invalidate({ resource: "pos-customers", invalidates: ["list", "detail"] });
+      }, DEBOUNCE_MS);
     },
     enabled,
   );

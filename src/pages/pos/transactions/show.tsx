@@ -17,6 +17,7 @@ import {
   cn,
 } from "@heroui/react";
 import { Icon } from "@iconify/react";
+import { Link } from "react-router";
 import { IPosTransaction } from "@features/pos/transactions/interfaces";
 import { PaymentStatusChip, StatusChip } from "@features/pos/transactions/StatusChip";
 import { InfoField } from "@features/pos/transactions/InfoField";
@@ -326,7 +327,22 @@ export default function PosTransactionShowPage() {
       {/* Transaction Info */}
       <Card>
         <Card.Content className="grid grid-cols-2 gap-4 p-4">
-          <InfoField label="Pelanggan" value={tx.customerName} />
+          <InfoField
+            label="Pelanggan"
+            value={
+              tx.customerId ? (
+                <Link
+                  to={`/pos/customers/show/${tx.customerId}`}
+                  className="inline-flex items-center gap-1 text-accent hover:underline"
+                >
+                  {tx.customerName}
+                  <Icon icon="mdi:chevron-right" width={16} />
+                </Link>
+              ) : (
+                tx.customerName
+              )
+            }
+          />
           <InfoField label="Kasir" value={tx.cashierName} />
           <InfoField label="Parfum" value={tx.perfumeName ?? "-"} />
           <InfoField
