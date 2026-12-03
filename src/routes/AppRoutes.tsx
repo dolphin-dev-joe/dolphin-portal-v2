@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Outlet, Route, Routes } from "react-router";
+import { Navigate, Outlet, Route, Routes, useSearchParams } from "react-router";
 import { Authenticated } from "@refinedev/core";
 import { CatchAllNavigate, NavigateToResource } from "@refinedev/react-router";
 
@@ -193,10 +193,26 @@ function ProtectedLayout() {
   );
 }
 
+/**
+ * `/login?to=/perfumes` must land on `/perfumes` after signing in. useLogin
+ * navigates there before the auth cache refreshes, so the protected route can
+ * bounce back here; once authenticated, honour `to` instead of the dashboard.
+ * Only same-origin paths are accepted (no `//evil.com` open redirects).
+ */
+function safeRedirect(to: string | null): string | null {
+  if (!to || !to.startsWith("/") || to.startsWith("//") || to.startsWith("/\\")) {
+    return null;
+  }
+  return to.startsWith("/login") ? null : to;
+}
+
 function PublicOnly() {
+  const [searchParams] = useSearchParams();
+  const to = safeRedirect(searchParams.get("to"));
+
   return (
     <Authenticated key="public-routes" fallback={<Outlet />}>
-      <NavigateToResource resource="dashboard" />
+      {to ? <Navigate to={to} replace /> : <NavigateToResource resource="dashboard" />}
     </Authenticated>
   );
 }
