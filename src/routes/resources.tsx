@@ -29,11 +29,11 @@ export const resources = [
     },
   },
 
-  // ── Parent: Landing Page Content (no list route — group only) ──────────────
+  // ── Parent: Website (no list route — group only) ──────────────────────────
   {
     name: "landing-page-content",
     meta: {
-      label: "Landing Page Content",
+      label: "Website",
       icon: "mdi:web",
     },
   },
@@ -45,7 +45,7 @@ export const resources = [
     show: "/perfumes/show/:id",
     meta: {
       canDelete: true,
-      label: "Perfumes",
+      label: "Parfum",
       parent: "landing-page-content",
       icon: "tabler:perfume",
     },
@@ -58,7 +58,7 @@ export const resources = [
     show: "/perfume-categories/show/:id",
     meta: {
       canDelete: true,
-      label: "Perfume Categories",
+      label: "Kategori Parfum",
       parent: "landing-page-content",
       icon: "carbon:category-new-each",
     },
@@ -71,7 +71,7 @@ export const resources = [
     show: "/pricing-categories/show/:id",
     meta: {
       canDelete: true,
-      label: "Pricing Categories",
+      label: "Kategori Harga",
       parent: "landing-page-content",
       icon: "mdi:tag-multiple",
     },
@@ -84,7 +84,7 @@ export const resources = [
     show: "/pricings/show/:id",
     meta: {
       canDelete: true,
-      label: "Pricings",
+      label: "Daftar Harga",
       parent: "landing-page-content",
       icon: "mdi:currency-usd",
     },
@@ -97,7 +97,7 @@ export const resources = [
     show: "/faqs/show/:id",
     meta: {
       canDelete: true,
-      label: "FAQs",
+      label: "Tanya Jawab (FAQ)",
       parent: "landing-page-content",
       icon: "mdi:help-circle",
     },
@@ -106,7 +106,7 @@ export const resources = [
   {
     name: "content-studio",
     meta: {
-      label: "Content Studio",
+      label: "Konten & Promosi",
       icon: "mdi:palette-swatch-variant",
     },
   },
@@ -152,7 +152,7 @@ export const resources = [
   {
     name: "portal-management",
     meta: {
-      label: "Portal Management",
+      label: "Pengguna Portal",
       icon: "mdi:shield-account",
     },
   },
@@ -164,7 +164,7 @@ export const resources = [
     show: "/users/show/:id",
     meta: {
       canDelete: true,
-      label: "Users",
+      label: "Pengguna",
       parent: "portal-management",
       icon: "mdi:account-multiple",
     },
@@ -175,7 +175,7 @@ export const resources = [
   {
     name: "pos-management",
     meta: {
-      label: "POS Management",
+      label: "Kasir (POS)",
       icon: "mdi:cash-register",
     },
   },
@@ -254,7 +254,7 @@ export const resources = [
   {
     name: "pos-catalog-group",
     meta: {
-      label: "Katalog",
+      label: "Katalog & Harga",
       parent: "pos-management",
       icon: "mdi:package-variant-closed",
     },
@@ -323,11 +323,11 @@ export const resources = [
     },
   },
 
-  // ── POS › Aplikasi POS (group only) — device app & customer display ──
+  // ── POS › Pengaturan Kasir (group only) — tablet settings, customer display, APK updates ──
   {
     name: "pos-app-group",
     meta: {
-      label: "Aplikasi POS",
+      label: "Pengaturan Kasir",
       parent: "pos-management",
       icon: "mdi:tablet-cellphone",
     },
@@ -346,7 +346,7 @@ export const resources = [
     name: "pos-display-preview",
     list: "/pos/display-preview",
     meta: {
-      label: "Preview Display",
+      label: "Tampilan Layar Pelanggan",
       parent: "pos-app-group",
       icon: "mdi:cellphone-screenshot",
     },
@@ -357,7 +357,7 @@ export const resources = [
     create: "/pos/app-releases/create",
     show: "/pos/app-releases/show/:id",
     meta: {
-      label: "Rilis Aplikasi",
+      label: "Update Aplikasi Kasir",
       parent: "pos-app-group",
       icon: "mdi:cellphone-arrow-down",
     },
@@ -369,7 +369,7 @@ export const resources = [
     list: "/settings",
     meta: {
       hide: true,
-      label: "Settings",
+      label: "Pengaturan",
       icon: "mdi:cog",
     },
   },

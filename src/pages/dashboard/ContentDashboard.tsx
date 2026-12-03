@@ -18,7 +18,7 @@ export default function ContentDashboard({ stats }: { stats: ContentStats }) {
     <div className="mx-auto max-w-400 space-y-8 p-4 md:p-6 lg:p-8">
       <div className="space-y-1">
         <Heading as="h1" size="3xl" weight="bold">
-          Content Studio
+          Konten & Promosi
         </Heading>
         <Text muted size="sm">
           Ringkasan konten sosial media dan blog Dolphin Laundry.

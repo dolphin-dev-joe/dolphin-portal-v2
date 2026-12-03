@@ -15,7 +15,7 @@ export default function LandingDashboard({ stats }: { stats: LandingStats }) {
     <div className="space-y-8 p-4 md:p-6 lg:p-8 max-w-[1600px] mx-auto">
       <div className="space-y-1">
         <Heading as="h1" size="3xl" weight="bold">
-          Landing Page Dashboard
+          Dashboard Website
         </Heading>
         <Text muted size="sm">
           Ringkasan konten yang tampil di website Dolphin Laundry.

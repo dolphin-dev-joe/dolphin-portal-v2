@@ -14,7 +14,7 @@ export default function PosAppReleasesListPage() {
   return (
     <DataTable<IAppRelease>
       resource="pos-app-releases"
-      label="Rilis Aplikasi POS"
+      label="Update Aplikasi Kasir"
       description="Upload APK baru di sini. Tablet di laundry akan menawarkan update otomatis dari dalam aplikasi."
       columns={columnsAppRelease}
       withSearch

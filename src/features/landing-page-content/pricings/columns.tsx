@@ -34,7 +34,7 @@ export const columnsPricingItems: ColumnTable<IPricing>[] = [
         )}
       </span>
     ),
-    tooltip: "Label POS = harga mengikuti layanan POS, diubah di POS Management → Katalog → Layanan.",
+    tooltip: "Label POS = harga mengikuti layanan POS, diubah di Kasir (POS) → Katalog & Harga → Layanan.",
   },
   {
     key: "unit",

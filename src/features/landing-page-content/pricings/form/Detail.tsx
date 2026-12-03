@@ -86,7 +86,7 @@ export default function PricingItemForm() {
         description={
           posServiceId
             ? linkedService
-              ? `Terkunci: ${formatRupiah(linkedService.price)} dari POS. Ubah di POS Management → Katalog → Layanan.`
+              ? `Terkunci: ${formatRupiah(linkedService.price)} dari POS. Ubah di Kasir (POS) → Katalog & Harga → Layanan.`
               : "Terkunci: harga diambil dari POS saat disimpan."
             : undefined
         }

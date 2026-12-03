@@ -92,7 +92,7 @@ export default function PosDisplayPreview() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <Heading as="h1" size="2xl" weight="bold">
-            Preview Display POS
+            Tampilan Layar Pelanggan
           </Heading>
           <Text muted size="sm">
             Simulasi tampilan kasir Dolphin POS. Tab kategori &amp; urutan

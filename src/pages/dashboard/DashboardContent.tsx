@@ -46,7 +46,7 @@ export default function DashboardContent({ stats }: { stats: PosStats }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
           <Heading as="h1" size="3xl" weight="bold">
-            POS Dashboard
+            Dashboard Kasir (POS)
           </Heading>
           <Text muted size="sm">
             Ringkasan operasional POS Dolphin Laundry hari ini.

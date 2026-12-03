@@ -14,7 +14,7 @@ export default function PortalDashboard({ stats }: { stats: PortalStats }) {
     <div className="space-y-8 p-4 md:p-6 lg:p-8 max-w-[1600px] mx-auto">
       <div className="space-y-1">
         <Heading as="h1" size="3xl" weight="bold">
-          Portal Management Dashboard
+          Dashboard Pengguna Portal
         </Heading>
         <Text muted size="sm">
           Ringkasan pengguna dan akses portal Dolphin Laundry.
