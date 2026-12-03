@@ -196,6 +196,16 @@
     --surface-tertiary: oklch(27.21% 0.03 252.66 / 0.5);
     --overlay: oklch(21.03% 0.04 252.66 / 0.62);
     --field-background: oklch(21.03% 0.04 252.66 / 0.5);
+    /* Visible outline on inputs/selects/autocompletes/checkboxes. HeroUI
+       defaults to a transparent border, which made dark-mode fields blend
+       into the page. Hover/focus border colors derive from this token. */
+    --field-border: oklch(46% 0.03 252.66);
+}
+
+/* HeroUI defaults field borders to 0px. Use 1px in both themes so field size
+   doesn't shift on theme switch (light keeps a transparent border). */
+:root {
+    --field-border-width: 1px;
 }
 
 /* Frosted glass on all surface-bearing HeroUI containers.
@@ -211,14 +221,32 @@
     box-shadow: var(--glass-glow), var(--glass-shadow);
 }
 
-/* Confirm dialogs stay fully opaque: the translucent --overlay token made the
-   page behind show through the text. Same colors as the base --overlay tokens. */
-.alert-dialog__dialog {
+/* Confirm dialogs and field popovers (select, autocomplete, combobox, dropdown,
+   date/color pickers) stay fully opaque. They use the translucent --overlay
+   token but none of them get the glass blur above (their classes are not
+   `.popover`), so the page behind showed through the options.
+   Same colors as the base --overlay tokens. */
+.alert-dialog__dialog,
+.select__popover,
+.autocomplete__popover,
+.combo-box__popover,
+.dropdown__popover,
+.date-picker__popover,
+.date-range-picker__popover,
+.color-picker__popover {
     background-color: oklch(100% 0.006 252.66);
 }
 
-.dark .alert-dialog__dialog,
-[data-theme="dark"] .alert-dialog__dialog {
+:is(.dark, [data-theme="dark"]) :is(
+    .alert-dialog__dialog,
+    .select__popover,
+    .autocomplete__popover,
+    .combo-box__popover,
+    .dropdown__popover,
+    .date-picker__popover,
+    .date-range-picker__popover,
+    .color-picker__popover
+) {
     background-color: oklch(21.03% 0.04 252.66);
 }
 

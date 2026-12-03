@@ -159,16 +159,16 @@ export default function PosAppReleaseShowPage() {
               patch({ isPublished: on }, on ? "Rilis dipublikasikan lagi" : "Rilis ditarik dari tablet")
             }
           >
-            <Switch.Control>
-              <Switch.Thumb />
-            </Switch.Control>
             <Switch.Content>
-              <Label>Dipublikasikan</Label>
-              <Description>
-                Matikan untuk berhenti menawarkan versi ini. Tablet yang sudah memasangnya tetap memakainya
-                (Android tidak bisa turun versi): perbaiki dengan upload versi baru.
-              </Description>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <span>Dipublikasikan</span>
             </Switch.Content>
+            <Description>
+              Matikan untuk berhenti menawarkan versi ini. Tablet yang sudah memasangnya tetap memakainya
+              (Android tidak bisa turun versi): perbaiki dengan upload versi baru.
+            </Description>
           </Switch>
 
           <Switch
@@ -176,13 +176,13 @@ export default function PosAppReleaseShowPage() {
             isDisabled={isSaving}
             onChange={(on) => patch({ isMandatory: on }, on ? "Update dijadikan wajib" : "Update tidak lagi wajib")}
           >
-            <Switch.Control>
-              <Switch.Thumb />
-            </Switch.Control>
             <Switch.Content>
-              <Label>Update wajib</Label>
-              <Description>Tablet di bawah versi ini diblokir sampai update.</Description>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <span>Update wajib</span>
             </Switch.Content>
+            <Description>Tablet di bawah versi ini diblokir sampai update.</Description>
           </Switch>
 
           <TextField value={draft} onChange={setChangelog} isDisabled={isSaving} className="w-full">

@@ -166,16 +166,16 @@ export default function PosAppReleaseCreatePage() {
           </TextField>
 
           <Switch isSelected={isMandatory} onChange={setIsMandatory} isDisabled={isUploading}>
-            <Switch.Control>
-              <Switch.Thumb />
-            </Switch.Control>
             <Switch.Content>
-              <Label>Update wajib</Label>
-              <Description>
-                Tablet dengan versi lebih lama tidak bisa dipakai sampai update. Pakai hanya kalau versi
-                lama sudah tidak cocok dengan server.
-              </Description>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <span>Update wajib</span>
             </Switch.Content>
+            <Description>
+              Tablet dengan versi lebih lama tidak bisa dipakai sampai update. Pakai hanya kalau versi
+              lama sudah tidak cocok dengan server.
+            </Description>
           </Switch>
 
           {isUploading && (
