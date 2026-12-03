@@ -33,7 +33,7 @@ const TABS: Record<
     sortField: "readyAt",
     fileName: "pengingat-siap-diambil",
     tooltip: (n) =>
-      `${n ?? "..."} order sudah selesai dicuci tapi belum diambil pelanggan.`,
+      `${n ?? "..."} order sudah selesai diproses tapi belum diambil pelanggan.`,
   },
   payment: {
     label: "Belum Dibayar",
@@ -46,7 +46,7 @@ const TABS: Record<
     tooltip: (n) =>
       `${
         n ?? "..."
-      } order belum lunas (bayar saat ambil), termasuk yang masih dicuci.`,
+      } order belum lunas (bayar saat ambil), termasuk yang masih diproses.`,
   },
 };
 

@@ -16,7 +16,7 @@ const statusFilters: CustomFilter<IPosTransaction>[] = [
     options: [
       { label: "Semua Status", value: "all" },
       { label: "Masuk", value: "pending" },
-      { label: "Sedang Dicuci", value: "processing" },
+      { label: "Sedang Diproses", value: "processing" },
       { label: "Siap Diambil", value: "ready" },
       { label: "Sudah Diambil", value: "picked_up" },
       { label: "Selesai", value: "completed" },
