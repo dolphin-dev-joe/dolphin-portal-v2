@@ -135,6 +135,11 @@ const CRUD: CrudPages[] = [
     list: page(() => import("@pages/pos/courier-fees/list")),
     edit: page(() => import("@pages/pos/courier-fees/edit")),
   },
+  // Payment methods, transfer accounts and QRIS image (one record).
+  {
+    path: "/pos/payment-settings",
+    list: page(() => import("@pages/pos/payment-settings")),
+  },
   {
     path: "/pos/display-preview",
     list: page(() => import("@pages/pos/display-preview")),

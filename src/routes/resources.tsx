@@ -333,6 +333,16 @@ export const resources = [
     },
   },
   {
+    // Which payment methods the tablets offer, transfer accounts, QRIS image.
+    name: "pos-payment-settings",
+    list: "/pos/payment-settings",
+    meta: {
+      label: "Metode Pembayaran",
+      parent: "pos-app-group",
+      icon: "mdi:credit-card-settings-outline",
+    },
+  },
+  {
     name: "pos-display-preview",
     list: "/pos/display-preview",
     meta: {
