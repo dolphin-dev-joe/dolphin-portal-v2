@@ -25,6 +25,7 @@ export default function PosAppReleasesListPage() {
           ariaLabel: "Salin link download",
           variant: "ghost",
           icon: <Icon icon="mdi:link-variant" width={16} />,
+          isDisabled: (release) => !release.fileUrl,
           onPress: (release) =>
             copy(shareableDownloadUrl(release), `Link download ${release.versionName} disalin`),
         },
