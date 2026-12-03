@@ -27,7 +27,7 @@ export interface StatusConfig {
 
 export const STATUS_CONFIG: Record<string, StatusConfig> = {
   pending:    { label: "Masuk",         color: "accent",  icon: "mdi:clock-outline" },
-  processing: { label: "Sedang Dicuci", color: "warning", icon: "mdi:washing-machine" },
+  processing: { label: "Sedang Diproses", color: "warning", icon: "mdi:timer-sand" },
   ready:      { label: "Siap Diambil",  color: "success", icon: "mdi:check-circle-outline" },
   picked_up:  { label: "Sudah Diambil", color: "default", icon: "mdi:bag-checked" },
   cancelled:  { label: "Dibatalkan",    color: "danger",  icon: "mdi:close-circle-outline" },
