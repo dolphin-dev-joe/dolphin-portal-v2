@@ -164,7 +164,9 @@
 :root {
     --glass-blur: 15px;
     --glass-saturate: 160%;
-    --glass-border: rgba(255, 255, 255, 0.2);
+    /* Light mode: a soft blue-gray edge. A white edge (like dark mode) vanished
+       against the light page, so cards and table panels had no outline. */
+    --glass-border: oklch(87% 0.025 252.66);
     --glass-glow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
     --glass-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
 }
@@ -461,8 +463,11 @@
     background-color: color-mix(in oklab, var(--accent) 25%, transparent);
 }
 
+/* Row dividers go on the cells: HeroUI puts them on <tr>, which never renders
+   in a `border-separate` table. */
 .data-table-panel .table__row .table__cell {
     padding-block: 0.875rem;
+    border-bottom: 1px solid var(--border);
     transition: background-color 120ms ease-out;
 }
 
@@ -516,7 +521,12 @@
         padding: 0.75rem 1rem;
         /* Scroll sideways on phones instead of wrapping "Rp 32.500". */
         white-space: nowrap;
+        border-bottom: 1px solid var(--border);
         transition: background-color 120ms ease-out;
+    }
+
+    .accent-table tbody tr:last-child td {
+        border-bottom-width: 0;
     }
 
     .accent-table tbody tr:nth-child(even) td {
