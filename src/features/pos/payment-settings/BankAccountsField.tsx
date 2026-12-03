@@ -1,4 +1,4 @@
-import { Button, Card, Typography } from "@heroui/react";
+import { Button, Typography } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
@@ -24,9 +24,9 @@ export function BankAccountsField() {
   const listError = errors.bankAccounts?.root?.message ?? errors.bankAccounts?.message;
 
   return (
-    <div className="flex flex-col gap-3 mt-4">
+    <div className="mt-4 flex flex-col gap-3">
       {fields.length === 0 && (
-        <div className="flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-divider p-6 text-center">
+        <div className="flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-separator p-6 text-center">
           <Icon icon="mdi:bank-outline" className="text-2xl text-muted-foreground" />
           <Typography type="body-sm" color="muted">
             Belum ada rekening. Tambahkan minimal satu supaya kasir bisa menerima transfer.
@@ -35,8 +35,8 @@ export function BankAccountsField() {
       )}
 
       {fields.map((field, index) => (
-        <Card key={field.id} variant="secondary">
-          <Card.Content className="p-4">
+        <div key={field.id} className="rounded-2xl border border-separator bg-surface-secondary/60 p-4">
+          <div>
             <div className="flex items-center justify-between gap-2">
               <Typography type="body-sm" className="font-semibold">
                 Rekening {index + 1}
@@ -103,8 +103,8 @@ export function BankAccountsField() {
                 requiredMessage="Nama pemilik rekening wajib diisi"
               />
             </div>
-          </Card.Content>
-        </Card>
+          </div>
+        </div>
       ))}
 
       {listError && (

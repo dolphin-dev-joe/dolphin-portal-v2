@@ -56,7 +56,7 @@ export function QrisImageField() {
           <img
             src={imageUrl}
             alt="QRIS"
-            className="w-56 rounded-xl border border-divider bg-white object-contain p-2"
+            className="w-56 rounded-xl border border-separator bg-white object-contain p-2"
           />
           {!isShow && (
             <div className="flex gap-2">
@@ -80,7 +80,7 @@ export function QrisImageField() {
           type="button"
           onClick={pick}
           disabled={isShow}
-          className="flex w-full max-w-sm flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-divider bg-surface p-6 text-center transition-colors hover:border-accent disabled:cursor-not-allowed disabled:hover:border-divider"
+          className="flex w-full max-w-sm flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-separator bg-surface p-6 text-center transition-colors hover:border-accent disabled:cursor-not-allowed disabled:hover:border-separator"
         >
           <Icon
             icon={isUploading ? "mdi:loading" : "mdi:qrcode-scan"}

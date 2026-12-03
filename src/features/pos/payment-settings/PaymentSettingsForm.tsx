@@ -16,6 +16,7 @@ import { FormModeProvider } from "@contexts/FormModeContext";
 import type { AuthUser } from "@lib/authStorage";
 import { formatDateTimeShort } from "@utils/date";
 import { BankAccountsField } from "./BankAccountsField";
+import { MethodCard } from "./MethodCard";
 import { QrisImageField } from "./QrisImageField";
 import { TaxSettingsCard } from "./TaxSettingsCard";
 import {
@@ -47,29 +48,11 @@ function errorMessage(error?: HttpError): string {
   return error?.message || "Gagal menyimpan metode pembayaran. Coba lagi.";
 }
 
-/** One method card: header with the switch, body shown only when it is on. */
-function MethodCard({
-  icon,
-  title,
-  description,
-  children,
-}: {
-  icon: string;
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}) {
+function StatusChip({ isOn }: { isOn: boolean }) {
   return (
-    <Card className="w-full" variant="secondary">
-      <Card.Header>
-        <div className="flex items-center gap-2">
-          <Icon icon={icon} width={20} className="text-accent" />
-          <Card.Title>{title}</Card.Title>
-        </div>
-        <Card.Description>{description}</Card.Description>
-      </Card.Header>
-      <Card.Content className="p-6 pt-0">{children}</Card.Content>
-    </Card>
+    <Chip size="sm" variant="soft" color={isOn ? "success" : "default"}>
+      <Chip.Label>{isOn ? "Aktif" : "Nonaktif"}</Chip.Label>
+    </Chip>
   );
 }
 
@@ -156,17 +139,17 @@ export function PaymentSettingsForm() {
       <FormProvider {...methods}>
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="mx-auto flex max-w-4xl flex-col gap-6 p-6"
+          className="mx-auto flex w-full max-w-4xl flex-col gap-4 p-4 md:gap-6 md:p-6 lg:p-8"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <Typography type="h4">Metode Pembayaran</Typography>
-              <Typography type="body-sm" color="muted" className="mt-1">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <Typography type="h3">Metode Pembayaran</Typography>
+              <Typography type="body-sm" color="muted">
                 Atur metode yang bisa dipilih kasir di POS, rekening tujuan transfer, dan gambar
                 QRIS. Perubahan langsung sampai ke tablet tanpa update aplikasi.
               </Typography>
               {settings?.updatedAt && (
-                <Typography type="body-xs" color="muted" className="mt-1">
+                <Typography type="body-xs" color="muted">
                   Terakhir diubah {formatDateTimeShort(settings.updatedAt)}
                 </Typography>
               )}
@@ -180,30 +163,45 @@ export function PaymentSettingsForm() {
 
           <MethodCard
             icon="mdi:cash"
+            tone="green"
             title="Tunai"
+            badge={
+              <Chip size="sm" color="success" variant="soft">
+                <Chip.Label>Selalu aktif</Chip.Label>
+              </Chip>
+            }
             description="Selalu tersedia di POS sebagai cadangan kalau jaringan atau aplikasi bank bermasalah."
-          >
-            <Chip size="sm" color="success" variant="soft">
-              <Chip.Label>Selalu aktif</Chip.Label>
-            </Chip>
-          </MethodCard>
+          />
 
           <MethodCard
             icon="mdi:bank-transfer"
+            tone="blue"
             title="Transfer Bank"
+            badge={<StatusChip isOn={!!transferEnabled} />}
             description="Rekening tampil di layar pembayaran POS dan di struk. Kasir memeriksa mutasi sebelum menyelesaikan transaksi."
+            action={
+              <SwitchInput
+                fieldName="transferEnabled"
+                fieldLabel="Terima transfer bank"
+                hideLabel
+                className=""
+              />
+            }
           >
-            <SwitchInput fieldName="transferEnabled" fieldLabel="Terima transfer bank" />
             {(transferEnabled || formState.errors.bankAccounts) && <BankAccountsField />}
           </MethodCard>
 
           <MethodCard
             icon="mdi:qrcode"
+            tone="purple"
             title="QRIS"
+            badge={<StatusChip isOn={!!qrisEnabled} />}
             description="QRIS statis dari bank. Pelanggan memindai dari layar POS, lalu kasir memeriksa notifikasi dana masuk."
+            action={
+              <SwitchInput fieldName="qrisEnabled" fieldLabel="Terima QRIS" hideLabel className="" />
+            }
           >
-            <SwitchInput fieldName="qrisEnabled" fieldLabel="Terima QRIS" />
-            {qrisEnabled && (
+            {(qrisEnabled || formState.errors.qrisImageUrl) && (
               <>
                 <QrisImageField />
                 <TextInput
@@ -218,19 +216,34 @@ export function PaymentSettingsForm() {
 
           <TaxSettingsCard />
 
-          {canEdit && (
-            <div className="sticky bottom-0 z-10 -mx-6 flex justify-end gap-2 border-t border-divider bg-background/90 px-6 py-3 backdrop-blur">
-              <Button
-                variant="secondary"
-                isDisabled={!formState.isDirty || isSaving}
-                onPress={() => settings && reset(toForm(settings))}
-              >
-                Batalkan
-              </Button>
-              <Button type="submit" isPending={isSaving} isDisabled={!formState.isDirty}>
-                <Icon icon="mdi:content-save-outline" width={16} />
-                Simpan
-              </Button>
+          {/* Floating save bar: only while there are unsaved changes. Stacks on
+              phones (buttons full width), one row from `sm` up. */}
+          {canEdit && formState.isDirty && (
+            <div className="sticky bottom-3 z-20 sm:bottom-4">
+              <Card className="flex-col gap-3 p-3 shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Icon
+                    icon="mdi:pencil-circle-outline"
+                    width={20}
+                    className="shrink-0 text-warning"
+                  />
+                  <Typography type="body-sm">Ada perubahan yang belum disimpan</Typography>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="secondary"
+                    className="flex-1 sm:flex-none"
+                    isDisabled={isSaving}
+                    onPress={() => settings && reset(toForm(settings))}
+                  >
+                    Batalkan
+                  </Button>
+                  <Button type="submit" className="flex-1 sm:flex-none" isPending={isSaving}>
+                    <Icon icon="mdi:content-save-outline" width={16} />
+                    Simpan
+                  </Button>
+                </div>
+              </Card>
             </div>
           )}
         </form>
