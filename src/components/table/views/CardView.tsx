@@ -108,32 +108,33 @@ export function CardView<T extends BaseRecord>({
                     <Button
                       variant="ghost"
                       isIconOnly
-                      size="sm"
+                      size="lg"
                       aria-label="Edit"
                       className="text-accent hover:bg-accent-soft"
                       onPress={() => onEdit(row.id as string | number)}
                     >
-                      <Icon icon="heroicons:pencil-square" className="size-4" />
+                      <Icon icon="heroicons:pencil-square" className="size-5" />
                     </Button>
                   )}
                   {actionColumns.includes(ActionButton.Show) && (
                     <Button
                       variant="ghost"
                       isIconOnly
-                      size="sm"
+                      size="lg"
                       aria-label="View"
                       className="text-accent hover:bg-accent-soft"
                       onPress={() => onShow(row.id as string | number)}
                     >
-                      <Icon icon="heroicons:eye" className="size-4" />
+                      <Icon icon="heroicons:eye" className="size-5" />
                     </Button>
                   )}
                   {actionColumns.includes(ActionButton.Delete) && (
                     <AlertDialog
                       triggerLabel="Delete"
-                      triggerContent={<Icon icon="heroicons:trash" className="size-4" />}
+                      triggerContent={<Icon icon="heroicons:trash" className="size-5" />}
                       triggerVariant="danger-soft"
                       triggerIsIconOnly
+                      triggerSize="lg"
                       triggerAriaLabel="Delete"
                       title="Delete confirmation"
                       description="Are you sure you want to delete this data?"
@@ -155,14 +156,14 @@ export function CardView<T extends BaseRecord>({
                             <Button
                               variant={btn.variant ?? "ghost"}
                               isIconOnly
-                              size="sm"
+                              size="lg"
                               isDisabled={disabled}
                               aria-label={
                                 btn.ariaLabel ?? btn.label ?? "More actions"
                               }
                             >
                               {btn.icon ?? (
-                                <Icon icon="heroicons:ellipsis-vertical" className="h-4 w-4" />
+                                <Icon icon="heroicons:ellipsis-vertical" className="size-5" />
                               )}
                             </Button>
                           </Dropdown.Trigger>
@@ -197,7 +198,7 @@ export function CardView<T extends BaseRecord>({
                         <Button
                           variant={btn.variant ?? "outline"}
                           isIconOnly={!btn.label}
-                          size="sm"
+                          size="lg"
                           isDisabled={disabled}
                           aria-label={btn.ariaLabel ?? btn.label ?? btn.key}
                           onPress={() => {
