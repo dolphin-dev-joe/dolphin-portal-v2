@@ -12,6 +12,8 @@ export interface IPosTransactionItem {
 export interface IPosTransaction {
   id: string;
   invoiceNumber: string;
+  // Random code in the public nota link; null for orders made before tokens.
+  receiptToken?: string | null;
   customerId?: string | null;
   customerName: string;
   cashierId?: string | null;
