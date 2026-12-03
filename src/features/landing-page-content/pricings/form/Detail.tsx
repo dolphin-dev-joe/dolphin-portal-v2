@@ -9,6 +9,7 @@ import { TextAreaInput } from "@components/inputs/TextareaInput";
 import { usePricingCategoryOptions } from "@features/global/lookup/usePricingCategoryOptions";
 import { useNextSortOrder } from "@/hooks/useNextSortOrder";
 import SwitchInput from "@components/inputs/SwitchInput";
+import { formatRupiah, usePosServices } from "../usePosServices";
 
 export default function PricingItemForm() {
   const { options: categoryOptions, isLoading } = usePricingCategoryOptions();
@@ -16,13 +17,23 @@ export default function PricingItemForm() {
   const pathname = usePathname();
   const isCreate = pathname.includes("/create");
   const nextSortOrder = useNextSortOrder("pricings/next-sort-order");
-  const { setValue } = useFormContext();
+  const { setValue, watch } = useFormContext();
+  const { options: posOptions, byId: posServices, isLoading: posLoading } = usePosServices();
+  const posServiceId = watch("posServiceId") as string | null | undefined;
+  const linkedService = posServiceId ? posServices.get(posServiceId) : undefined;
 
   useEffect(() => {
     if (isCreate && nextSortOrder !== null) {
       setValue("sortOrder", nextSortOrder);
     }
   }, [isCreate, nextSortOrder, setValue]);
+
+  // Show the POS price as soon as a service is picked (the API sets it too).
+  useEffect(() => {
+    if (linkedService) {
+      setValue("price", Number(linkedService.price), { shouldDirty: true });
+    }
+  }, [linkedService, setValue]);
 
   return (
     <>
@@ -51,12 +62,34 @@ export default function PricingItemForm() {
         placeholder="Enter item name in English"
       />
 
+      {/* POS link: a linked item's price follows the POS (migration 0015) */}
+      <AutoCompleteInput
+        fieldName="posServiceId"
+        fieldLabel="Layanan POS (harga ikut POS)"
+        placeholder="Tidak terhubung — harga diisi manual"
+        options={posOptions}
+        isDisabled={posLoading}
+        description={
+          linkedService
+            ? "Harga mengikuti layanan POS ini. Kosongkan (×) untuk kembali ke harga manual."
+            : "Pilih layanan POS supaya harga di landing page otomatis sama dengan harga di POS."
+        }
+      />
+
       {/* Price */}
       <NumberInput
         fieldName="price"
         fieldLabel="Price"
         isRequired
         step={0.01}
+        isDisabled={!!posServiceId}
+        description={
+          posServiceId
+            ? linkedService
+              ? `Terkunci: ${formatRupiah(linkedService.price)} dari POS. Ubah di POS Management → Katalog → Layanan.`
+              : "Terkunci: harga diambil dari POS saat disimpan."
+            : undefined
+        }
       />
 
       {/* Unit (Indonesian) */}

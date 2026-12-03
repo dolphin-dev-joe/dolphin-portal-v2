@@ -13,6 +13,8 @@ export interface IPricing {
   notesEn?: string | null;
   sortOrder: number;
   isActive: boolean;
+  /** POS service whose price this item follows; null = manual price. */
+  posServiceId?: string | null;
   createdAt: string | Date;
   updatedAt: string | Date;
 }
