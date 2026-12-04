@@ -227,8 +227,10 @@
    date/color pickers) stay fully opaque. They use the translucent --overlay
    token but none of them get the glass blur above (their classes are not
    `.popover`), so the page behind showed through the options.
+   Toasts too: they use the translucent --surface token with no blur.
    Same colors as the base --overlay tokens. */
 .alert-dialog__dialog,
+.toast,
 .select__popover,
 .autocomplete__popover,
 .combo-box__popover,
@@ -241,6 +243,7 @@
 
 :is(.dark, [data-theme="dark"]) :is(
     .alert-dialog__dialog,
+    .toast,
     .select__popover,
     .autocomplete__popover,
     .combo-box__popover,
