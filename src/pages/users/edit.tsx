@@ -1,3 +1,4 @@
+import { UsersAccessGuard } from "@features/portal/users/UsersAccessGuard";
 import CreateOrEditWrapper from "@components/form/CreateOrEditWrapper";
 import Detail from "@features/portal/users/form/Detail";
 import { defineMeta } from "@providers/data-provider/meta";
@@ -19,7 +20,7 @@ export default function UserEditPage() {
   });
 
   return (
-    <>
+    <UsersAccessGuard>
       <CreateOrEditWrapper
         methods={methods}
         tabs={[
@@ -29,6 +30,6 @@ export default function UserEditPage() {
           },
         ]}
       />
-    </>
+    </UsersAccessGuard>
   );
 }

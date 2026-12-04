@@ -1,11 +1,16 @@
 import { AutoCompleteInput } from "@components/inputs/AutoCompleteInput";
 import SwitchInput from "@components/inputs/SwitchInput";
 import { TextInput } from "@components/inputs/TextInput";
-import { USER_ROLE_OPTIONS } from "../interfaces";
+import { useGetIdentity } from "@refinedev/core";
+import type { AuthUser } from "@lib/authStorage";
+import { roleOptionsFor } from "../interfaces";
 
 // One account works for both the portal and the POS app.
 // Role "kasir" can only sign in to the POS app.
 export default function Detail() {
+  const { data: identity } = useGetIdentity<AuthUser>();
+  const roleOptions = roleOptionsFor(identity?.role);
+
   return (
     <>
       {/* Name */}
@@ -69,8 +74,8 @@ export default function Detail() {
         fieldName="role"
         fieldLabel="Role"
         placeholder="Select user role"
-        description="Kasir can only sign in to the POS app."
-        options={USER_ROLE_OPTIONS.map((r) => ({ key: r.value, ...r }))}
+        description="Kasir can only sign in to the POS app. Only a super admin can give the Super Admin role."
+        options={roleOptions.map((r) => ({ key: r.value, ...r }))}
         isRequired
       />
 

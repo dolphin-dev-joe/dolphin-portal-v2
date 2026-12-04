@@ -1,3 +1,4 @@
+import { UsersAccessGuard } from "@features/portal/users/UsersAccessGuard";
 import DataTable from "@components/table";
 import { ActionButton, ColumnTable } from "@components/table/types";
 import { columnsUsers } from "@features/portal/users/columns";
@@ -5,7 +6,7 @@ import { columnsUsers } from "@features/portal/users/columns";
 
 export default function UsersListPage() {
   return (
-    <>
+    <UsersAccessGuard>
       <DataTable
         resource={"users"}
         columns={columnsUsers}
@@ -15,6 +16,6 @@ export default function UsersListPage() {
           ActionButton.Edit,
         ]}
       />
-    </>
+    </UsersAccessGuard>
   );
 }

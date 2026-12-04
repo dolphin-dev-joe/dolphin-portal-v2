@@ -3,6 +3,7 @@ import { useCan, useGetIdentity, useLogout, useMenu } from "@refinedev/core";
 import type { AuthUser } from "@lib/authStorage";
 import { APPROVALS_RESOURCE, APPROVER_ROLES } from "@features/portal/approvals/interfaces";
 import { MONITORING_RESOURCE, MONITORING_ROLES } from "@features/global/monitoring/interfaces";
+import { USERS_RESOURCE, canManageUsers } from "@features/portal/users/interfaces";
 
 /** Top-level resources shown above the active app's menu, in every app. */
 const GLOBAL_RESOURCES = ["dashboard", APPROVALS_RESOURCE, MONITORING_RESOURCE];
@@ -52,6 +53,17 @@ function collectLeafItems(items: MenuItem[]): MenuItem[] {
       ? collectLeafItems(item.children)
       : [item],
   );
+}
+
+// Drop the named resources at any depth, and any group left with no children.
+function withoutResources(items: MenuItem[], hidden: string[]): MenuItem[] {
+  if (hidden.length === 0) return items;
+  return items.flatMap((item) => {
+    if (hidden.includes(item.name)) return [];
+    if (!item.children || item.children.length === 0) return [item];
+    const children = withoutResources(item.children, hidden);
+    return children.length > 0 ? [{ ...item, children }] : [];
+  });
 }
 
 // ─── Single nav item (leaf — no children) ─────────────────────────────────────
@@ -372,6 +384,7 @@ export function Sidebar() {
   const { data: identity } = useGetIdentity<AuthUser>();
   const canApprove = APPROVER_ROLES.includes(identity?.role ?? "");
   const canMonitor = MONITORING_ROLES.includes(identity?.role ?? "");
+  const canUsers = canManageUsers(identity?.role);
 
   // Global leaves (no parent): visible in every app, and opening them never
   // switches the active app. Approvals and monitoring only for admin roles.
@@ -391,8 +404,9 @@ export function Sidebar() {
     const group = menuItems.find(
       (item) => item.name === activeConfig.rootResource,
     );
-    return group?.children ?? [];
-  }, [menuItems, activeConfig.rootResource]);
+    // Account management is admin-only (the API answers 403 otherwise).
+    return withoutResources(group?.children ?? [], canUsers ? [] : [USERS_RESOURCE]);
+  }, [menuItems, activeConfig.rootResource, canUsers]);
 
   // Keep the active app in sync with the current URL, so deep-linking or a
   // browser refresh lands you in the correct app section.
