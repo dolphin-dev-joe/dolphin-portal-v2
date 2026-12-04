@@ -43,6 +43,11 @@ export const authStorage = {
     window.localStorage.setItem(USER_KEY, JSON.stringify(user));
   },
 
+  /** Replaces the stored user, keeping the token (e.g. after a profile edit). */
+  setUser(user: AuthUser) {
+    window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+  },
+
   clear() {
     window.localStorage.removeItem(TOKEN_KEY);
     window.localStorage.removeItem(USER_KEY);
