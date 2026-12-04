@@ -29,12 +29,17 @@ export const authProvider: AuthProvider = {
         login,
         password,
       }));
-    } catch {
+    } catch (error) {
+      // 429 = too many failed attempts; the API says how long to wait.
+      const err = error as { statusCode?: number; message?: string };
       return {
         success: false,
         error: {
           name: "Login Failed",
-          message: "Invalid username/email or password. Please try again.",
+          message:
+            err?.statusCode === 429
+              ? (err.message ?? "Too many failed attempts. Try again later.")
+              : "Invalid username/email or password. Please try again.",
         },
       };
     }
