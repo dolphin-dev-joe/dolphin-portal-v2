@@ -14,7 +14,7 @@ export interface IAppRelease {
   createdAt: string;
 }
 
-/** Step 1 of an upload: where the browser PUTs the APK (Supabase signed URL). */
+/** Step 1 of an upload: where the browser PUTs the APK (signed storage URL, Neon Object Storage). */
 export interface IUploadTarget {
   uploadUrl: string;
   path: string;

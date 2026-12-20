@@ -21,19 +21,24 @@ import { formatMegabytes } from "@features/pos/app-releases/format";
 const MAX_CHANGELOG = 2000;
 const APK_CONTENT_TYPE = "application/vnd.android.package-archive";
 
-/** Error body of Supabase Storage (statusCode is a string, e.g. "413"). */
-interface StorageError {
-  statusCode?: string;
-  message?: string;
-}
+/**
+ * Error body of the storage: JSON from Supabase Storage (statusCode is a
+ * string, e.g. "413"), or S3 XML (`<Message>…</Message>`) from Neon.
+ */
+type StorageError = { statusCode?: string; message?: string } | string;
 
 function storageErrorMessage(e: AxiosError<StorageError>): string {
-  const code = e.response?.data?.statusCode ?? String(e.response?.status ?? "");
-  if (code === "413") {
-    return "APK terlalu besar untuk Supabase Storage (free plan maks. 50 MB per file).";
-  }
   if (!e.response) return "Koneksi terputus saat mengunggah APK. Coba lagi.";
-  return `Upload ke storage gagal: ${e.response.data?.message ?? e.message}`;
+  const data = e.response.data;
+  const code = (typeof data === "object" && data?.statusCode) || String(e.response.status);
+  if (code === "413") {
+    return "APK terlalu besar untuk storage. Cek ukuran file APK.";
+  }
+  const message =
+    typeof data === "string"
+      ? /<Message>([^<]*)<\/Message>/.exec(data)?.[1]
+      : data?.message;
+  return `Upload ke storage gagal: ${message ?? e.message}`;
 }
 
 // Upload a signed release APK. The API reads the version from the APK
