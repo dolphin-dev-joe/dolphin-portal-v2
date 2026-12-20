@@ -5,6 +5,7 @@ import { CatchAllNavigate, NavigateToResource } from "@refinedev/react-router";
 
 import { Layout } from "@components/layout";
 import LoadingScreen from "@components/loading/LoadingScreen";
+import { authStorage } from "@lib/authStorage";
 
 // Every page is code-split, so the first load only ships what's on screen.
 const page = (load: () => Promise<{ default: ComponentType }>) => lazy(load);
@@ -182,12 +183,23 @@ const CRUD: CrudPages[] = [
   },
 ];
 
+/**
+ * Right after login, useLogin navigates here while Refine's cached auth check
+ * still says "not authenticated" (it only refreshes ~32ms later). Bouncing on
+ * that stale value sent users back to /login and left them stuck there. If a
+ * token is stored, the cache is just stale: show the loader until the check
+ * refetches instead of redirecting.
+ */
+function ProtectedFallback() {
+  return authStorage.getToken() ? <LoadingScreen /> : <CatchAllNavigate to="/login" />;
+}
+
 function ProtectedLayout() {
   return (
     <Authenticated
       key="protected-routes"
       loading={<LoadingScreen />}
-      fallback={<CatchAllNavigate to="/login" />}
+      fallback={<ProtectedFallback />}
     >
       <Layout>
         <Suspense fallback={<LoadingScreen />}>
