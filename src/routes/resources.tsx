@@ -102,6 +102,16 @@ export const resources = [
       icon: "mdi:help-circle",
     },
   },
+  {
+    // Seasonal theme of the public website, on or off.
+    name: "site-theme",
+    list: "/site-theme",
+    meta: {
+      label: "Tema Musiman",
+      parent: "landing-page-content",
+      icon: "mdi:palette-outline",
+    },
+  },
   // ── Parent: Content Studio (social media workspace + blog) ─────────────────
   {
     name: "content-studio",

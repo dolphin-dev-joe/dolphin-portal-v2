@@ -67,6 +67,7 @@ Resources named `pos-*` map to `/pos/*` (`pos-services` → `/pos/services`).
 | GET    | `/pos/dashboard`                | Exists in the old API                    |
 | GET    | `/dashboard/landing`            | **New** → `{ data: { totalPerfumes, totalPerfumeCategories, totalPricings, totalFaqs } }` |
 | GET    | `/dashboard/portal`             | **New** → `{ data: { totalUsers, activeUsers, adminUsers } }` |
+| GET/PUT | `/site-theme`                  | Seasonal website theme → `{ data: { enabled, theme, intensity, updatedAt } }`, intensity (Christmas snow) light/normal/heavy |
 | PATCH  | `/pos/transactions/:id/status`  | Cancel / restore a transaction           |
 | GET    | `/perfumes/by-categories/:id`   |                                          |
 | GET    | `/pricings/by-category/:id`     |                                          |

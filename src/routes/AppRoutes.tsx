@@ -69,6 +69,12 @@ const CRUD: CrudPages[] = [
     show: page(() => import("@pages/landing-page-content/articles/show")),
   },
 
+  // Seasonal theme of the website, on or off (one record).
+  {
+    path: "/site-theme",
+    list: page(() => import("@pages/landing-page-content/site-theme")),
+  },
+
   // ── Content Studio (articles above are its blog) ──────────────────────────
   {
     path: "/social-posts",
