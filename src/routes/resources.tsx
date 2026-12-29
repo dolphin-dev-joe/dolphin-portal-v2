@@ -229,6 +229,16 @@ export const resources = [
     },
   },
   {
+    // Cash per day and per cashier + every cash drawer open (migration 0018).
+    name: "pos-cash-drawer",
+    list: "/pos/cash-drawer",
+    meta: {
+      label: "Laci & Tunai",
+      parent: "pos-transactions-group",
+      icon: "mdi:cash-register",
+    },
+  },
+  {
     name: "pos-cancelled-transactions",
     list: "/pos/cancelled-transactions",
     show: "/pos/transactions/show/:id",

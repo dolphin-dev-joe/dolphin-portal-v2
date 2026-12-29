@@ -175,6 +175,11 @@ const CRUD: CrudPages[] = [
     path: "/pos/unpaid-transactions",
     list: page(() => import("@pages/pos/unpaid-transactions/list")),
   },
+  // Cash per day / per cashier and drawer opens (GET /pos/cash-drawer/*).
+  {
+    path: "/pos/cash-drawer",
+    list: page(() => import("@pages/pos/cash-drawer")),
+  },
   // WhatsApp reminders: laundry ready for pickup, bills still open.
   {
     path: "/pos/reminders",
