@@ -64,6 +64,8 @@ axiosInstance.interceptors.response.use(
     const httpError: HttpError = {
       message: data?.error ?? data?.message ?? error.message ?? "An error occurred",
       statusCode: status ?? 0,
+      // Which token was refused, so authProvider.onError can ignore old errors.
+      authorization: error.config?.headers?.Authorization,
       ...(fieldErrors ? { errors: fieldErrors } : {}),
     };
 

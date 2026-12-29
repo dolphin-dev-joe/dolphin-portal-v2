@@ -29,6 +29,7 @@
     "@refinedev/react-router": "^2.0.4",
     "@refinedev/react-table": "^6.0.1",
     "@supabase/realtime-js": "2.119.2",
+    "@tanstack/react-query": "^5.109.0",
     "@tanstack/react-table": "^8.21.3",
     "axios": "^1.16.0",
     "jspdf": "^4.2.1",

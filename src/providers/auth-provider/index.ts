@@ -9,7 +9,7 @@ import { authStorage, type AuthUser } from "@lib/authStorage";
  *   POST /auth/login  { login, password } → { token: string, user: AuthUser }
  *                     (login = username or email)
  *   GET  /auth/me                          → { data: AuthUser }   (Bearer token)
- * Any request returning 401 logs the user out.
+ * A 401 for the token currently in use logs the user out.
  *
  * Accounts are shared with the POS app. Role "kasir" (cashier) may only use
  * the POS, so it is refused here (the API also answers 403 for it).
@@ -66,6 +66,18 @@ export const authProvider: AuthProvider = {
   },
 
   logout: async () => {
+    // onError already dropped the token: the session expired. No redirectTo, so
+    // the route guard redirects and keeps the page in `/login?to=...`.
+    if (!authStorage.getToken()) {
+      return {
+        success: true,
+        successNotification: {
+          message: "Session Expired",
+          description: "Please sign in again to continue.",
+        },
+      };
+    }
+
     authStorage.clear();
     return {
       success: true,
@@ -78,10 +90,16 @@ export const authProvider: AuthProvider = {
   },
 
   onError: async (error) => {
-    if (error?.statusCode === 401 || error?.response?.status === 401) {
-      return { logout: true, redirectTo: "/login" };
-    }
-    return { error };
+    if (error?.statusCode !== 401) return { error };
+
+    // Refine keeps failed queries in its cache and reports them again when the
+    // page remounts after signing in (`/login?to=...`). Those 401s belong to the
+    // old token and must not log the new session out.
+    const token = authStorage.getToken();
+    if (!token || error.authorization !== `Bearer ${token}`) return {};
+
+    authStorage.clear();
+    return { logout: true };
   },
 
   check: async () => {

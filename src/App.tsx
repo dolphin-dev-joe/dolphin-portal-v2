@@ -42,6 +42,18 @@ export default function App() {
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 projectId: "uSCaaK-RG5u1x-E6CnXU",
+                reactQuery: {
+                  clientConfig: {
+                    defaultOptions: {
+                      queries: {
+                        // An expired token won't recover: go to login right away
+                        // instead of after ~7s of retries.
+                        retry: (count, error) =>
+                          (error as { statusCode?: number }).statusCode !== 401 && count < 3,
+                      },
+                    },
+                  },
+                },
               }}
             >
               <LookupOptionsProvider>

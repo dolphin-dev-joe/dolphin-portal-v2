@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLogin } from "@refinedev/core";
+import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 
 import {
@@ -45,10 +46,15 @@ export default function Login() {
 
   const { mutate: login, isPending } =
     useLogin<LoginFormValues>();
+  const queryClient = useQueryClient();
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    // Drop the previous session's data and errors, or its old 401s show up
+    // again on the page we return to.
+    queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[0] !== "auth" });
 
     login(
       {
