@@ -38,6 +38,9 @@ const colsClass: Record<number, string> = {
   4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
 };
 
+/** The theme's field border is transparent in light mode, which hides unselected radios. */
+const controlBorder = "border-muted group-data-[selected=true]:border-accent";
+
 export const RadioInput: React.FC<RadioInputProps> = ({
   fieldName,
   fieldLabel,
@@ -81,43 +84,36 @@ export const RadioInput: React.FC<RadioInputProps> = ({
               {description && <Description>{description}</Description>}
 
               {variant === "card" ? (
-                <div className={cn("grid gap-3", colsClass[cols])}>
+                <div className={cn("grid w-full gap-3", colsClass[cols])}>
                   {options.map((option) => (
                     <Radio
                       key={option.value}
                       value={option.value}
                       isDisabled={option.isDisabled}
                       className={cn(
-                        "group relative flex flex-col rounded-xl border border-default-200 bg-white px-4 py-3.5",
-                        "cursor-pointer transition-all duration-150",
-                        "hover:border-primary/50 hover:bg-primary/5",
-                        "data-[selected=true]:border-primary data-[selected=true]:bg-primary/8",
-                        "data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
-                        "data-[focus-visible=true]:ring-2 data-[focus-visible=true]:ring-primary/30",
+                        "group relative gap-1 rounded-xl border border-border bg-surface p-3.5",
+                        "transition-colors duration-150 hover:border-accent/50",
+                        "data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft",
+                        "has-data-[focus-visible=true]:ring-2 has-data-[focus-visible=true]:ring-focus/40",
                       )}
                     >
-                      {/* Radio indicator — top right */}
-                      <Radio.Control className="absolute right-3 top-3 h-4 w-4 shrink-0">
-                        <Radio.Indicator />
-                      </Radio.Control>
-
-                      <Radio.Content className="flex flex-col gap-2 pr-5">
+                      {/* `static` + `after:inset-0` stretches the click area over the whole card */}
+                      <Radio.Content className="static flex w-full flex-col items-start gap-2 pr-7 after:absolute after:inset-0 after:rounded-xl">
+                        <Radio.Control
+                          className={cn("absolute right-3.5 top-3.5 size-5 rounded-full", controlBorder)}
+                        >
+                          <Radio.Indicator />
+                        </Radio.Control>
                         {option.icon && (
-                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-default-100 text-default-600 group-data-[selected=true]:bg-primary/10 group-data-[selected=true]:text-primary transition-colors">
+                          <span className="flex size-8 items-center justify-center rounded-lg bg-default text-default-foreground transition-colors group-data-[selected=true]:bg-accent group-data-[selected=true]:text-accent-foreground">
                             {option.icon}
                           </span>
                         )}
-                        <div className="flex flex-col gap-0.5">
-                          <Label className="cursor-pointer font-semibold text-default-800 group-data-[selected=true]:text-primary">
-                            {option.label}
-                          </Label>
-                          {option.description && (
-                            <Description className="text-xs text-default-400">
-                              {option.description}
-                            </Description>
-                          )}
-                        </div>
+                        <Label className="font-semibold">{option.label}</Label>
                       </Radio.Content>
+                      {option.description && (
+                        <Description className="ps-0">{option.description}</Description>
+                      )}
                     </Radio>
                   ))}
                 </div>
@@ -127,16 +123,17 @@ export const RadioInput: React.FC<RadioInputProps> = ({
                     key={option.value}
                     value={option.value}
                     isDisabled={option.isDisabled}
+                    className="group"
                   >
-                    <Radio.Control>
-                      <Radio.Indicator />
-                    </Radio.Control>
                     <Radio.Content>
+                      <Radio.Control className={controlBorder}>
+                        <Radio.Indicator />
+                      </Radio.Control>
                       <Label>{option.label}</Label>
-                      {option.description && (
-                        <Description>{option.description}</Description>
-                      )}
                     </Radio.Content>
+                    {option.description && (
+                      <Description>{option.description}</Description>
+                    )}
                   </Radio>
                 ))
               )}
