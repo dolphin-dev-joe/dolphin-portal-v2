@@ -75,6 +75,12 @@ const CRUD: CrudPages[] = [
     list: page(() => import("@pages/landing-page-content/site-theme")),
   },
 
+  // AI assistant of the website: API key, models, on or off (admin roles).
+  {
+    path: "/ai-settings",
+    list: page(() => import("@pages/landing-page-content/ai-settings")),
+  },
+
   // ── Content Studio (articles above are its blog) ──────────────────────────
   {
     path: "/social-posts",

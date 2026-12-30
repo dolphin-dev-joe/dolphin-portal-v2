@@ -3,6 +3,7 @@ import { useCan, useGetIdentity, useLogout, useMenu } from "@refinedev/core";
 import type { AuthUser } from "@lib/authStorage";
 import { APPROVALS_RESOURCE, APPROVER_ROLES } from "@features/portal/approvals/interfaces";
 import { MONITORING_RESOURCE, MONITORING_ROLES } from "@features/global/monitoring/interfaces";
+import { AI_SETTINGS_RESOURCE, AI_SETTINGS_ROLES } from "@features/landing-page-content/ai-settings/interfaces";
 import { USERS_RESOURCE, canManageUsers } from "@features/portal/users/interfaces";
 
 /** Top-level resources shown above the active app's menu, in every app. */
@@ -385,6 +386,7 @@ export function Sidebar() {
   const canApprove = APPROVER_ROLES.includes(identity?.role ?? "");
   const canMonitor = MONITORING_ROLES.includes(identity?.role ?? "");
   const canUsers = canManageUsers(identity?.role);
+  const canAi = AI_SETTINGS_ROLES.includes(identity?.role ?? "");
 
   // Global leaves (no parent): visible in every app, and opening them never
   // switches the active app. Approvals and monitoring only for admin roles.
@@ -404,9 +406,12 @@ export function Sidebar() {
     const group = menuItems.find(
       (item) => item.name === activeConfig.rootResource,
     );
-    // Account management is admin-only (the API answers 403 otherwise).
-    return withoutResources(group?.children ?? [], canUsers ? [] : [USERS_RESOURCE]);
-  }, [menuItems, activeConfig.rootResource, canUsers]);
+    // Accounts and the AI key are admin-only (the API answers 403 otherwise).
+    return withoutResources(group?.children ?? [], [
+      ...(canUsers ? [] : [USERS_RESOURCE]),
+      ...(canAi ? [] : [AI_SETTINGS_RESOURCE]),
+    ]);
+  }, [menuItems, activeConfig.rootResource, canUsers, canAi]);
 
   // Keep the active app in sync with the current URL, so deep-linking or a
   // browser refresh lands you in the correct app section.

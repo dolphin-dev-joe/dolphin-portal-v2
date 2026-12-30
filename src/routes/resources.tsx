@@ -112,6 +112,16 @@ export const resources = [
       icon: "mdi:palette-outline",
     },
   },
+  {
+    // AI assistant of the public website. Only listed for admin roles.
+    name: "ai-settings",
+    list: "/ai-settings",
+    meta: {
+      label: "Asisten AI",
+      parent: "landing-page-content",
+      icon: "mdi:robot-happy-outline",
+    },
+  },
   // ── Parent: Content Studio (social media workspace + blog) ─────────────────
   {
     name: "content-studio",
